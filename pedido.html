@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pósteres e Quadros — Foto Edson JPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1F2E;--pink:#C38EB4;--pale:#E1CBD7;--blue:#86A8CF;--tx:#EEF2F8;--tx2:#9DB8D8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,sans-serif;line-height:1.6}
+.w{max-width:620px;margin:0 auto;padding:28px 18px 60px}
+a.back{color:var(--tx2);text-decoration:none;font-size:14px}
+h1{font-family:'Playfair Display',serif;font-weight:600;font-size:30px;margin:14px 0 6px;color:var(--pale)}
+p.s{color:var(--tx2);margin:0 0 22px}
+label{display:block;font-size:13px;color:var(--tx2);margin:14px 0 5px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(134,168,207,.35);background:rgba(255,255,255,.06);color:var(--tx);font:inherit;font-size:15px}
+select option{color:#111}
+textarea{min-height:84px;resize:vertical}
+.btn{display:inline-block;margin-top:20px;padding:13px 22px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--pink),var(--blue));color:#0F1F2E;font:600 15px Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.box{margin-top:30px;padding:16px 18px;border:1px solid rgba(195,142,180,.45);border-radius:16px;background:rgba(255,255,255,.05);font-size:14px}
+.box b{color:var(--pale)}
+.note{font-size:13px;color:var(--tx2);margin-top:10px}
+</style></head><body><div class="w">
+<a class="back" href="index.html">&larr; Voltar ao site</a>
+<h1>Pósteres e Quadros com fotos</h1>
+<p class="s">Pede o preço da tua foto em póster ou quadro. Respondemos por WhatsApp com o valor e o prazo.</p>
+<form id="f" onsubmit="return enviar(event)">
+<label>O teu nome</label><input id="nome" required>
+<label>Contacto (WhatsApp ou telefone)</label><input id="tel" required inputmode="tel">
+<label>O que queres?</label>
+<select id="tipo"><option>Quadro com foto</option><option>Póster</option><option>Ainda não sei</option></select>
+<label>Tamanho (ex.: 30x40 cm) ou escreve "não sei"</label><input id="tam" placeholder="não sei">
+<label>Quantidade</label><input id="qtd" type="number" min="1" value="1">
+<label>Mensagem (opcional)</label><textarea id="msg"></textarea>
+<div class="note">A foto envias-nos por WhatsApp depois de carregares no botão.</div>
+<button class="btn" type="submit">Pedir preço por WhatsApp</button>
+</form>
+<div class="box"><b>Depois de combinarmos o preço</b>, o pagamento é por transferência bancária:<br>
+Banco: <b>BAI Cabo Verde</b><br>Titular: <b>FOTO EDSON JPG SOC UNP LDA</b><br>IBAN: <b>CV64 0008 1501 00048395001 15</b><br>NIB: <b>0008 1501 00048395001 15</b><br>
+<button type="button" class="btn" style="margin-top:12px;padding:9px 18px;font-size:13px" onclick="cp(this)">Copiar IBAN</button>
+<div class="note">Envia o comprovativo por WhatsApp para confirmarmos a encomenda.</div></div>
+</div>
+<script>
+var WA='2385807498';
+function enviar(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};
+var m='Olá! Quero pedir o preço de: *'+g('tipo')+'*\n*Nome:* '+g('nome')+'\n*Contacto:* '+g('tel')+'\n*Tamanho:* '+(g('tam')||'não sei')+'\n*Quantidade:* '+g('qtd');
+if(g('msg'))m+='\n*Mensagem:* '+g('msg');m+='\n\nVou enviar a foto aqui.';
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');return false}
+function cp(b){try{navigator.clipboard.writeText('CV64 0008 1501 00048395001 15')}catch(x){}b.textContent='IBAN copiado';setTimeout(function(){b.textContent='Copiar IBAN'},2500)}
+</script></body></html>
