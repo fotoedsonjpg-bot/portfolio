@@ -5,8 +5,8 @@
 window.SITE = {
 
   /* CONTACTOS  (WhatsApp: só números, com indicativo. Ex: "2389912345678") */
-  whatsapp: "",                       // <- PREENCHER: ex. "238991234567"
-  telefoneVisivel: "",                // <- como aparece no site: "+238 991 23 45"
+  whatsapp: "2385807498",                       // <- PREENCHER: ex. "238991234567"
+  telefoneVisivel: "+238 580 74 98",                // <- como aparece no site: "+238 991 23 45"
   facebook: "https://www.facebook.com/",   // <- link da página Foto Edson JPG
   instagram: "https://www.instagram.com/edsonjpgphotography/",
   localizacao: "Cabo Verde",
