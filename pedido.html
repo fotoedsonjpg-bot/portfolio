@@ -26,7 +26,7 @@ textarea{min-height:84px;resize:vertical}
 <label>Contacto (WhatsApp ou telefone)</label><input id="tel" required inputmode="tel">
 <label>O que queres?</label>
 <select id="tipo"><option>Quadro com foto</option><option>Póster</option><option>Ainda não sei</option></select>
-<label>Tamanho (ex.: 30x40 cm) ou escreve "não sei"</label><input id="tam" placeholder="não sei">
+<label>Tamanho (imprimimos até A1)</label><select id="tam"><option>A4 (21 x 29,7 cm)</option><option>A3 (29,7 x 42 cm)</option><option>A2 (42 x 59,4 cm)</option><option>A1 (59,4 x 84,1 cm)</option><option>Outro / não sei</option></select>
 <label>Quantidade</label><input id="qtd" type="number" min="1" value="1">
 <label>Mensagem (opcional)</label><textarea id="msg"></textarea>
 <div class="note">A foto envias-nos por WhatsApp depois de carregares no botão.</div>
@@ -40,7 +40,7 @@ Banco: <b>BAI Cabo Verde</b><br>Titular: <b>FOTO EDSON JPG SOC UNP LDA</b><br>IB
 <script>
 var WA='2385807498';
 function enviar(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};
-var m='Olá! Quero pedir o preço de: *'+g('tipo')+'*\n*Nome:* '+g('nome')+'\n*Contacto:* '+g('tel')+'\n*Tamanho:* '+(g('tam')||'não sei')+'\n*Quantidade:* '+g('qtd');
+var m='Olá! Quero pedir o preço de: *'+g('tipo')+'*\n*Nome:* '+g('nome')+'\n*Contacto:* '+g('tel')+'\n*Tamanho:* '+g('tam')+'\n*Quantidade:* '+g('qtd');
 if(g('msg'))m+='\n*Mensagem:* '+g('msg');m+='\n\nVou enviar a foto aqui.';
 window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');return false}
 function cp(b){try{navigator.clipboard.writeText('CV64 0008 1501 00048395001 15')}catch(x){}b.textContent='IBAN copiado';setTimeout(function(){b.textContent='Copiar IBAN'},2500)}
