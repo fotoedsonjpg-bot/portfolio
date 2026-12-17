@@ -212,7 +212,7 @@ var wa=(S.whatsapp||'').replace(/\D/g,'');
 var waUrl=wa?('https://wa.me/'+wa+'?text='+encodeURIComponent(S.mensagemWhatsapp||'')):'#contacto';
 var cta='<a class="btn btn-p" target="_blank" rel="noopener" href="'+waUrl+'"><img src="img_icon-whatsapp.png" alt="">WhatsApp'+(S.telefoneVisivel?' · '+esc(S.telefoneVisivel):'')+'</a>'
  +'<a class="btn btn-g" target="_blank" rel="noopener" href="'+esc(S.facebook)+'"><img src="img_icon-facebook.png" alt="">Facebook</a>'
- +(S.instagram?'<a class="btn btn-g" target="_blank" rel="noopener" href="'+esc(S.instagram)+'">Instagram</a>':'');
+ +(S.instagram?'<a class="btn btn-g" target="_blank" rel="noopener" href="'+esc(S.instagram)+'">Instagram</a>':'')+'<a class="btn btn-g" target="_blank" rel="noopener" href="mailto:fotoedsonjpg@gmail.com">E-mail</a>';
 $('cta').innerHTML=cta;$('loc').textContent=S.localizacao||'';$('fwa').href=waUrl;
 /* sobre */
 $('sT').textContent=S.sobreTitulo;$('sX').innerHTML=(S.sobreTexto||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
