@@ -155,6 +155,72 @@ footer img{height:46px;margin:0 auto 12px;opacity:.9}
   <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
 </div></section>
 
+<style>
+#arlivre{padding:84px 0}
+.al-stage{position:relative;border-radius:32px;padding:30px;background:linear-gradient(135deg,#ff9a3c 0%,#ff6a4d 42%,#c38eb4 100%);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.al-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(620px 420px at 92% 0%,rgba(255,255,255,.30),transparent 60%),radial-gradient(520px 420px at 0% 100%,rgba(15,31,46,.38),transparent 60%);pointer-events:none}
+.al-pill{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 26px;max-width:560px;padding:10px 12px 10px 24px;border-radius:999px;background:rgba(15,31,46,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);color:#fff}
+.al-pill b{font-family:'Playfair Display',serif;font-weight:600;font-size:17px;letter-spacing:.3px}
+.al-count{font-size:13px;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px}
+.al-main{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}
+.al-txt{color:#fff}
+.al-txt .eyebrow{color:#fff;opacity:.9}
+.al-txt h2{color:#fff;font-size:clamp(34px,5vw,60px);line-height:1.05;margin-bottom:14px}
+.al-txt .lead{color:rgba(255,255,255,.95);margin:0 0 22px}
+.al-cap{min-height:64px;padding:16px 20px;border-radius:20px;background:rgba(15,31,46,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);font-size:16px;line-height:1.5;margin-bottom:22px;transition:opacity .35s}
+.al-cap small{display:block;opacity:.75;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.al-nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.al-arr{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer;transition:background .25s,transform .25s}
+.al-arr:hover{background:rgba(255,255,255,.32);transform:translateY(-2px)}
+.al-photo{position:relative;height:min(72vh,640px);aspect-ratio:4/5;margin:0 auto;max-width:100%;border-radius:26px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.45);background:rgba(15,31,46,.4)}
+.al-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s,transform 6s ease-out;opacity:1}
+.al-photo img.out{opacity:0}
+.al-photo img.zoom{transform:scale(1.06)}
+.al-thumbs{position:relative;display:flex;gap:10px;margin-top:26px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.al-thumbs::-webkit-scrollbar{display:none}
+.al-thumbs button{flex:0 0 auto;width:64px;height:64px;border-radius:16px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.7;background:none;transition:opacity .25s,border-color .25s,transform .25s}
+.al-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.al-thumbs button.on{opacity:1;border-color:#fff;transform:translateY(-3px)}
+@media(max-width:820px){.al-stage{padding:20px}.al-main{grid-template-columns:1fr;gap:22px}.al-photo{height:auto;width:100%;aspect-ratio:4/5}.al-txt{order:2}}
+</style>
+<section class="sec" id="arlivre"><div class="wrap rv">
+  <div class="al-stage">
+    <div class="al-pill"><b>Foto Edson JPG</b><span class="al-count" id="alC">1 / 1</span></div>
+    <div class="al-main">
+      <div class="al-txt">
+        <div class="eyebrow">Galeria</div>
+        <h2>Ao Ar Livre</h2>
+        <p class="lead">Luz natural, liberdade e momentos reais em cenários únicos de Cabo Verde.</p>
+        <div class="al-cap" id="alCap"></div>
+        <div class="al-nav"><button class="al-arr" id="alP" aria-label="Anterior">‹</button><button class="al-arr" id="alN" aria-label="Seguinte">›</button><a class="btn btn-p" href="#contacto">Marcar sessão</a></div>
+      </div>
+      <div class="al-photo"><img id="alI" alt="Ao Ar Livre — Foto Edson JPG"></div>
+    </div>
+    <div class="al-thumbs" id="alT"></div>
+  </div>
+</div></section>
+<script>
+window.addEventListener('load',function(){
+var S=window.SITE||{},g=(S.galerias||[]).filter(function(x){return x.id==='aoarlivre'})[0],root=document.getElementById('arlivre');
+if(!g||!(g.fotos||[]).length){root.style.display='none';return}
+var P=g.fotos.map(function(f){return g.pasta+'_'+f}),L=g.legendas||[],n=0,tm=null,hold=false;
+var im=document.getElementById('alI'),cap=document.getElementById('alCap'),cn=document.getElementById('alC'),th=document.getElementById('alT');
+th.innerHTML=P.map(function(s,i){return '<button data-i="'+i+'" aria-label="Foto '+(i+1)+'"><img loading="lazy" src="'+s+'" alt=""></button>'}).join('');
+function show(i){n=(i+P.length)%P.length;im.classList.add('out');setTimeout(function(){im.src=P[n];im.classList.remove('zoom');im.onload=function(){im.classList.remove('out');void im.offsetWidth;im.classList.add('zoom')}},220);
+var t=(L[n]||'').trim();cap.style.display=t?'block':'none';cap.innerHTML=t?'<small>Ao Ar Livre</small>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;'):'';
+cn.textContent=(n+1)+' / '+P.length;
+[].forEach.call(th.children,function(b,k){b.classList.toggle('on',k===n)});
+var b=th.children[n];if(b)th.scrollTo({left:b.offsetLeft-th.clientWidth/2+32,behavior:'smooth'})}
+function go(d,user){show(n+d);if(user)reset()}
+function reset(){clearInterval(tm);tm=setInterval(function(){if(!hold)show(n+1)},5500)}
+document.getElementById('alP').onclick=function(){go(-1,1)};document.getElementById('alN').onclick=function(){go(1,1)};
+th.onclick=function(e){var b=e.target.closest('button');if(b){show(+b.dataset.i);reset()}};
+var st=document.querySelector('.al-stage');st.onmouseenter=function(){hold=true};st.onmouseleave=function(){hold=false};
+var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1,1);x0=null});
+im.src=P[0];im.classList.add('zoom');show(0);reset()});
+</script>
+
 <section class="sec" id="sobre"><div class="wrap sobre rv">
   <div class="pic" id="pic"><img class="logo" src="img_logo-foto-edson-rosa.png" alt=""></div>
   <div><div class="eyebrow">Sobre</div><h2 id="sT"></h2><div id="sX"></div>
