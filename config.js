@@ -64,3 +64,16 @@ window.SITE = {
     "Cada sessão é pensada ao pormenor: conversamos antes, escolhemos o estilo e eu guio-te durante todo o momento, para que te sintas à vontade e o resultado seja natural e elegante."
   ]
 };
+
+
+/* ADMINISTRAÇÃO: mudanças feitas em /admin.html (guardadas no Firebase) */
+(function(){
+var S=window.SITE,K=['whatsapp','telefoneVisivel','email','facebook','instagram','localizacao','mensagemWhatsapp','sobreTitulo','sobreTexto','pacotes','produtos','testemunhos','sinalPercent','entrega'];
+function ap(o){if(!o)return;K.forEach(function(k){if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')S[k]=o[k]});
+if(o.legendas)(S.galerias||[]).forEach(function(g){if(o.legendas[g.id])g.legendas=o.legendas[g.id]})}
+try{ap(JSON.parse(localStorage.getItem('fe_site')||'null'))}catch(e){}
+try{fetch('https://foto-edson-jpg-crm-default-rtdb.firebaseio.com/siteConfig.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+var s=(d&&d.data)||'';var old=localStorage.getItem('fe_site')||'';
+if(s===old)return;if(s)localStorage.setItem('fe_site',s);else localStorage.removeItem('fe_site');
+if(!/admin/.test(location.pathname)&&!sessionStorage.getItem('fe_r')){sessionStorage.setItem('fe_r','1');location.reload()}}).catch(function(){})}catch(e){}
+})();
