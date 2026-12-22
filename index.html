@@ -312,7 +312,7 @@ $('lx').onclick=function(){$('lb').classList.remove('on')};
 $('lp').onclick=function(){show(ix-1)};$('ln').onclick=function(){show(ix+1)};
 $('lb').addEventListener('click',function(e){if(e.target===$('lb'))$('lb').classList.remove('on')});
 document.addEventListener('keydown',function(e){if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft')show(ix-1);if(e.key==='ArrowRight')show(ix+1)});
-/* pagamento */
+/* hero ampliar */ (function(){var hl=[A[0],(A[1]||A[0])],keep=null;if(!A.length)return;var lb=$('lb');new MutationObserver(function(){if(!lb.classList.contains('on')&&keep){list=keep;keep=null}}).observe(lb,{attributes:true,attributeFilter:['class']});['h1','h2'].forEach(function(id,k){var f=$(id);if(!f)return;f.style.cursor='zoom-in';f.setAttribute('title','Ver maior');f.addEventListener('click',function(){if(!f.querySelector('img'))return;if(!keep)keep=list;list=hl;show(k)})})})(); /* pagamento */
 (function(){var P=S.pagamentos||[];if(!P.length){$('pay').style.display='none';return}
 $('pay').innerHTML='<h3>Como pagar</h3><div class="szs">'+P.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+(S.sinalPercent?'<div>Sinal para iniciar a produção: <b>'+esc(S.sinalPercent)+'</b>. O restante na entrega.</div>':'')+(S.entrega?'<div>'+esc(S.entrega)+'</div>':'')+'<div class="lk">Pagamento seguro: nunca pedimos dados de cartão neste site. Os dados de pagamento são enviados por WhatsApp, só depois de confirmares a encomenda.</div>'})();
 /* quadros */
