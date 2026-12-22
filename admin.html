@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administração — Foto Edson JPG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,Arial,sans-serif;background:#0F1F2E;color:#EEF2F8;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 14px;color:#C38EB4}
+.box{max-width:380px;margin:12vh auto;padding:28px;background:#16293B;border-radius:20px}
+.sec{background:#16293B;border:1px solid rgba(195,142,180,.25);border-radius:18px;padding:20px;margin:18px 0}
+.card{background:#1E3550;border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;color:#9DB0C6;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2f4a66;background:#0F1F2E;color:#fff;font:inherit;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+.ck{display:flex;gap:8px;align-items:center;color:#EEF2F8}.ck input{width:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 22px;font-weight:600}
+.pri{background:linear-gradient(135deg,#C38EB4,#86A8CF);color:#0F1F2E}
+.add{background:transparent;border:1px dashed #86A8CF;color:#86A8CF;margin-top:6px}
+.del{background:transparent;color:#ff8a8a;border:1px solid #ff8a8a;margin-top:10px;padding:7px 16px;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1722;border-top:1px solid #2f4a66;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#msg{font-size:14px}.ok{color:#8be28b}.er{color:#ff8a8a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top a,.top button{color:#86A8CF;background:none;border:1px solid #86A8CF;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0}.row img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:0 0 auto}.row input{flex:1}
+.hint{font-size:12px;color:#7d92a8;margin-top:4px}
+</style></head><body>
+<div id="login" class="box"><h1>Administração</h1><p class="hint">Entra com o mesmo e-mail e palavra-passe do CRM.</p>
+<label>E-mail</label><input id="em" type="email" autocomplete="username"><label>Palavra-passe</label><input id="pw" type="password" autocomplete="current-password">
+<p><button class="pri" id="go">Entrar</button></p><div id="lm" class="er"></div></div>
+<div id="app" style="display:none"><div class="wrap">
+<div class="top"><div><h1>Administração do site</h1><div class="hint">Muda aqui e carrega em Guardar. O site atualiza sozinho.</div></div><div><a href="/" target="_blank">Ver site</a> <button id="out">Sair</button></div></div>
+<div id="form"></div></div>
+<div class="bar"><button class="pri" id="save">Guardar</button><button class="del" id="reset" style="margin:0">Repor original</button><span id="msg"></span></div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script>
+var NL=String.fromCharCode(10),S=window.SITE||{},D={};
+firebase.initializeApp({apiKey:"AIzaSyAtnI-G6-B2OF7sulM_YDRhjC7DXpzm_Yg",authDomain:"foto-edson-jpg-crm.firebaseapp.com",databaseURL:"https://foto-edson-jpg-crm-default-rtdb.firebaseio.com",projectId:"foto-edson-jpg-crm"});
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function cp(o){return JSON.parse(JSON.stringify(o))}
+function load(){
+ D={};['whatsapp','telefoneVisivel','email','facebook','instagram','localizacao','mensagemWhatsapp','sobreTitulo','sinalPercent','entrega'].forEach(function(k){D[k]=S[k]||''});
+ if(!D.email)D.email='fotoedsonjpg@gmail.com';
+ D.sobreTextoStr=(S.sobreTexto||[]).join(NL+NL);
+ D.pacotes=cp(S.pacotes||[]).map(function(p){p.inclusoStr=(p.incluso||[]).join(NL);return p});
+ D.produtos=cp(S.produtos||[]).map(function(p){p.tamanhosStr=(p.tamanhos||[]).join(', ');return p});
+ D.testemunhos=cp(S.testemunhos||[]);
+ var g=(S.galerias||[]).filter(function(x){return x.id==='aoarlivre'})[0]||{fotos:[],pasta:'aoarlivre'};
+ D.gal=g;D.leg=(g.legendas||[]).slice();while(D.leg.length<g.fotos.length)D.leg.push('');
+}
+function f(k,l,v,t,h){return '<label>'+l+'</label>'+(t?'<textarea data-k="'+k+'">'+esc(v)+'</textarea>':'<input data-k="'+k+'" value="'+esc(v)+'">')+(h?'<div class="hint">'+h+'</div>':'')}
+function render(){
+ var h='<div class="sec"><h2>Contactos</h2>'+f('whatsapp','WhatsApp (só números, com indicativo)',D.whatsapp)+f('telefoneVisivel','Telefone como aparece no site',D.telefoneVisivel)+f('email','E-mail',D.email)+f('facebook','Link do Facebook',D.facebook)+f('instagram','Link do Instagram',D.instagram)+f('localizacao','Localização',D.localizacao)+f('mensagemWhatsapp','Mensagem automática do WhatsApp',D.mensagemWhatsapp,1)+'</div>';
+ h+='<div class="sec"><h2>Sobre</h2>'+f('sobreTitulo','Título',D.sobreTitulo)+f('sobreTextoStr','Texto (deixa uma linha em branco entre parágrafos)',D.sobreTextoStr,1)+'</div>';
+ h+='<div class="sec"><h2>Pacotes e valores</h2>'+D.pacotes.map(function(p,i){var k='pacotes.'+i+'.';return '<div class="card">'+f(k+'nome','Nome',p.nome)+f(k+'desc','Descrição',p.desc,1)+f(k+'preco','Preço (vazio mostra Consultar valor)',p.preco,0,'Exemplo: 5.000 CVE')+f(k+'inclusoStr','O que inclui (um item por linha)',p.inclusoStr,1)+'<label class="ck"><input type="checkbox" data-k="'+k+'destaque"'+(p.destaque?' checked':'')+'> Destacar este pacote</label><button class="del" data-del="pacotes.'+i+'">Remover</button></div>'}).join('')+'<button class="add" data-add="pacotes">+ Acrescentar pacote</button></div>';
+ h+='<div class="sec"><h2>Quadros e impressões</h2>'+D.produtos.map(function(p,i){var k='produtos.'+i+'.';return '<div class="card">'+f(k+'nome','Nome',p.nome)+f(k+'desc','Descrição',p.desc,1)+f(k+'preco','Preço (vazio mostra Consultar valor)',p.preco)+f(k+'tamanhosStr','Tamanhos (separados por vírgula)',p.tamanhosStr)+'<button class="del" data-del="produtos.'+i+'">Remover</button></div>'}).join('')+'<button class="add" data-add="produtos">+ Acrescentar produto</button></div>';
+ h+='<div class="sec"><h2>Testemunhos</h2>'+D.testemunhos.map(function(p,i){var k='testemunhos.'+i+'.';return '<div class="card">'+f(k+'texto','O que a cliente disse',p.texto,1)+f(k+'nome','Nome',p.nome)+f(k+'servico','Serviço',p.servico)+'<button class="del" data-del="testemunhos.'+i+'">Remover</button></div>'}).join('')+'<button class="add" data-add="testemunhos">+ Acrescentar testemunho</button></div>';
+ h+='<div class="sec"><h2>Legendas da galeria Ao Ar Livre</h2><div class="hint">Escreve a legenda de cada foto. Vazio = sem legenda.</div>'+D.gal.fotos.map(function(x,i){return '<div class="row"><img src="/'+esc(D.gal.pasta+'_'+x)+'" alt=""><input data-k="leg.'+i+'" placeholder="Legenda da foto '+(i+1)+'" value="'+esc(D.leg[i])+'"></div>'}).join('')+'</div>';
+ h+='<div class="sec"><h2>Pagamento</h2>'+f('sinalPercent','Sinal para marcar (ex: 50%)',D.sinalPercent)+f('entrega','Entrega',D.entrega,1)+'</div>';
+ h+='<div class="hint">Para trocar, acrescentar ou apagar fotos, fala com o teu assistente.</div>';
+ $('form').innerHTML=h}
+function setp(path,v){var p=path.split('.'),o=D;for(var i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v}
+document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(k)setp(k,e.target.type==='checkbox'?e.target.checked:e.target.value)});
+document.addEventListener('change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(k&&e.target.type==='checkbox')setp(k,e.target.checked)});
+document.addEventListener('click',function(e){var t=e.target,a=t.getAttribute&&t.getAttribute('data-add'),d=t.getAttribute&&t.getAttribute('data-del');
+ if(a){var n={pacotes:{nome:'',desc:'',preco:'',inclusoStr:'',destaque:false},produtos:{nome:'',desc:'',preco:'',foto:'',tamanhosStr:''},testemunhos:{texto:'',nome:'',servico:''}}[a];D[a].push(n);var y=scrollY;render();scrollTo(0,y)}
+ if(d){if(!confirm('Remover este item?'))return;var p=d.split('.');D[p[0]].splice(+p[1],1);var y2=scrollY;render();scrollTo(0,y2)}});
+function lines(s){return String(s||'').split(NL).map(function(x){return x.trim()}).filter(Boolean)}
+function out(){var o={};['whatsapp','telefoneVisivel','email','facebook','instagram','localizacao','mensagemWhatsapp','sobreTitulo','sinalPercent','entrega'].forEach(function(k){o[k]=D[k]});
+ o.sobreTexto=String(D.sobreTextoStr||'').split(NL+NL).map(function(x){return x.trim()}).filter(Boolean);
+ o.pacotes=D.pacotes.map(function(p){var q=cp(p);q.incluso=lines(p.inclusoStr);delete q.inclusoStr;if(!q.destaque)delete q.destaque;return q});
+ o.produtos=D.produtos.map(function(p){var q=cp(p);q.tamanhos=String(p.tamanhosStr||'').split(',').map(function(x){return x.trim()}).filter(Boolean);delete q.tamanhosStr;return q});
+ o.testemunhos=D.testemunhos.filter(function(t){return (t.texto||'').trim()});
+ o.legendas={aoarlivre:D.leg};return o}
+function say(t,c){$('msg').textContent=t;$('msg').className=c||''}
+$('save').onclick=function(){say('A guardar...');firebase.database().ref('siteConfig').set({data:JSON.stringify(out()),updated:Date.now()}).then(function(){say('Guardado! O site atualiza em segundos.','ok')}).catch(function(e){say(String(e&&e.code==='PERMISSION_DENIED'?'Sem permissão: falta ativar as regras no Firebase.':e.message),'er')})};
+$('reset').onclick=function(){if(!confirm('Voltar ao texto original do site? Perdes as mudanças feitas aqui.'))return;firebase.database().ref('siteConfig').remove().then(function(){say('Original reposto.','ok')}).catch(function(e){say(e.message,'er')})};
+$('go').onclick=function(){$('lm').textContent='';firebase.auth().signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(function(e){$('lm').textContent='E-mail ou palavra-passe errados.'})};
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()});
+$('out').onclick=function(){firebase.auth().signOut()};
+firebase.auth().onAuthStateChanged(function(u){$('login').style.display=u?'none':'block';$('app').style.display=u?'block':'none';if(u){try{var c=JSON.parse(localStorage.getItem('fe_site')||'null');if(c)Object.keys(c).forEach(function(k){if(k!=='legendas')S[k]=c[k]});var l=c&&c.legendas&&c.legendas.aoarlivre;if(l)(S.galerias||[]).forEach(function(g){if(g.id==='aoarlivre')g.legendas=l})}catch(e){}load();render()}});
+</script></body></html>
