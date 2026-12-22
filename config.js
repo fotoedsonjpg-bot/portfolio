@@ -16,7 +16,7 @@ window.SITE = {
      "fotos": nomes dos ficheiros que estão na pasta  fotos/<pasta>/
      Exemplo: fotos: ["01.jpg","02.jpg"]  -> aparecem na galeria            */
   galerias: [
-    { id: "femininas",  nome: "Sessões Femininas",       pasta: "femininas",  fotos: ["01.jpg", "02.jpg", "04.jpg", "05.jpg", "14.jpg", "16.jpg", "17.jpg", "18.jpg", "19.jpg", "20.jpg", "21.jpg"] },
+    { id: "femininas",  nome: "Sessões Femininas",       pasta: "femininas",  fotos: ["v3.jpg","v6.jpg","v1.jpg","v2.jpg","v4.jpg","v5.jpg","05.jpg","14.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg"] },
     { id: "casal",      nome: "Casal",                   pasta: "casal",      fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"] },
     { id: "familia",    nome: "Família",                 pasta: "familia",    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg"] },
     { id: "aniversario",nome: "Aniversário",             pasta: "aniversario",fotos: ["07.jpg", "08.jpg", "10.jpg", "12.jpg", "13.jpg", "14.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "01.jpg"] },
@@ -24,7 +24,7 @@ window.SITE = {
     { id: "gravidas",   nome: "Grávidas",                pasta: "gravidas",   fotos: ["01.jpg","02.jpg","03.jpg","04.jpg","05.jpg","06.jpg","07.jpg","08.jpg","09.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","18.jpg"] },
     { id: "aoarlivre", nome: "Ao Ar Livre", pasta: "aoarlivre", legendas: ["","","","","","","","","","","",""], /* <- escreve aqui a legenda de cada foto, por ordem */ fotos: ["01.jpg","02.jpg","03.jpg","04.jpg","05.jpg","06.jpg","07.jpg","08.jpg","09.jpg","10.jpg","11.jpg","12.jpg"] },
     { id: "eventos",    nome: "Eventos",                 pasta: "eventos",    fotos: [] },
-    { id: "retratos",   nome: "Retratos Profissionais",  pasta: "retratos",   fotos: ["01.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
+    { id: "retratos",   nome: "Retratos Profissionais",  pasta: "retratos",   fotos: ["03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
     { id: "mulheres",   nome: "Mulheres que Inspiram",   pasta: "mulheres-que-inspiram", fotos: [] }
   ],
 
