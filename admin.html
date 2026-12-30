@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 22p
 <p><button class="pri" id="go">Entrar</button></p><div id="lm" class="er"></div></div>
 <div id="app" style="display:none"><div class="wrap">
 <div class="top"><div><h1>Administração do site</h1><div class="hint">Muda aqui e carrega em Guardar. O site atualiza sozinho.</div></div><div><a href="/" target="_blank">Ver site</a> <button id="out">Sair</button></div></div>
-<div id="form"></div></div>
+<div id="vis" style="background:#16293B;border:1px solid rgba(195,142,180,.3);border-radius:14px;padding:14px 18px;margin:0 0 18px;color:#fff;font-size:15px">Visitas ao site: a carregar...</div><div id="form"></div></div>
 <div class="bar"><button class="pri" id="save">Guardar</button><button class="del" id="reset" style="margin:0">Repor original</button><span id="msg"></span></div></div>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -80,4 +80,5 @@ $('go').onclick=function(){$('lm').textContent='';firebase.auth().signInWithEmai
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()});
 $('out').onclick=function(){firebase.auth().signOut()};
 firebase.auth().onAuthStateChanged(function(u){$('login').style.display=u?'none':'block';$('app').style.display=u?'block':'none';if(u){try{var c=JSON.parse(localStorage.getItem('fe_site')||'null');if(c)Object.keys(c).forEach(function(k){if(k!=='legendas')S[k]=c[k]});var l=c&&c.legendas&&c.legendas.aoarlivre;if(l)(S.galerias||[]).forEach(function(g){if(g.id==='aoarlivre')g.legendas=l})}catch(e){}load();render()}});
-</script></body></html>
+</script><script>/* visitas */firebase.auth().onAuthStateChanged(function(u){if(!u)return;firebase.database().ref('siteStats').once('value').then(function(s){var v=s.val()||{},days=v.days||{},ks=Object.keys(days).sort(),t=new Date().toISOString().slice(0,10),n7=0,n30=0,now=Date.now();ks.forEach(function(k){var age=(now-new Date(k).getTime())/864e5;if(age<=7)n7+=days[k];if(age<=30)n30+=days[k]});document.getElementById('vis').innerHTML='<b>Visitas ao site</b><br>Hoje: <b>'+(days[t]||0)+'</b> &nbsp; 7 dias: <b>'+n7+'</b> &nbsp; 30 dias: <b>'+n30+'</b> &nbsp; Total: <b>'+(v.total||0)+'</b>'}).catch(function(){document.getElementById('vis').textContent='Visitas: sem permissao (falta a regra no Firebase)'})});</script>
+</body></html>
