@@ -326,7 +326,7 @@ var nv=$('nav');function sc(){nv.classList.toggle('sc',window.scrollY>30)}sc();w
 $('bg').onclick=function(){$('menu').classList.toggle('on')};
 $('menu').addEventListener('click',function(e){if(e.target.tagName==='A')$('menu').classList.remove('on')});
 /* reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 })();
 </script>
