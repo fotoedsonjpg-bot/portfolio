@@ -331,5 +331,6 @@ document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 })();
 </script>
 <script>/* contador de visitas */(function(){try{if(sessionStorage.getItem('fejv'))return;sessionStorage.setItem('fejv','1');var b='https://foto-edson-jpg-crm-default-rtdb.firebaseio.com/siteStats/',o={method:'PUT',body:JSON.stringify({'.sv':{increment:1}}),keepalive:true},dt=new Date().toISOString().slice(0,10);fetch(b+'total.json',o).catch(function(){});fetch(b+'days/'+dt+'.json',o).catch(function(){})}catch(e){}})();</script>
+<script>/* cliques whatsapp */document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a');if(!a||!/wa\.me|whatsapp/i.test(a.href||''))return;var dt=new Date().toISOString().slice(0,10),b='https://foto-edson-jpg-crm-default-rtdb.firebaseio.com/siteStats/days/wa_';fetch(b+dt+'.json',{method:'PUT',body:JSON.stringify({'.sv':{increment:1}}),keepalive:true}).catch(function(){})}catch(x){}},true);/*fejwa*/</script>
 </body>
 </html>
